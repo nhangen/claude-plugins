@@ -8,9 +8,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: local-ci-0b1023f823a1868c
     steps:
       - uses: actions/checkout@v4
 

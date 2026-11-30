@@ -5,9 +5,13 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   sync-versions:
-    runs-on: ubuntu-latest
+    runs-on: local-ci-0b1023f823a1868c
     steps:
       - uses: actions/checkout@v4
       - run: bash tests/sync-versions.test.sh
